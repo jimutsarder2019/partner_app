@@ -1,0 +1,3 @@
+# Run the full unit/integration suite with coverage before pushing.
+# E2E (Playwright) is intentionally excluded here — it runs in CI (too slow for push).
+pnpm test:coverage

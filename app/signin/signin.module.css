@@ -1,0 +1,9 @@
+.mobileForm {
+  background: #ffffff;
+  padding: 1rem;
+  padding-bottom: 6rem;
+  padding-top: 2rem;
+}
+.mobileLoginBg {
+  background-image: url(/images/mobile-login-bg.png);
+}

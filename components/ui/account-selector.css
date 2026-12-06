@@ -1,0 +1,32 @@
+.button {
+  cursor: pointer;
+  background-color: #F6F6F6;
+  color: #666666;
+  border: 1px solid #DDDDDD;
+  font-size: 14px;
+  font-weight: 400;
+  position: relative;
+  z-index: 1;
+}
+
+.button:hover {
+  background-color: #d6d4d4;
+  color: #FFFFFF;
+}
+
+.button.active {
+  background-color: #FFFFFF;
+  color: #4F4F4F;
+  font-weight: 700;
+  border: none !important;
+}
+
+.global-button {
+  width: 50%;
+  border-radius: 8px 8px 0 0;
+}
+
+.chinese-button {
+  width: 50%;
+  border-radius: 0 8px 0 8px;
+}

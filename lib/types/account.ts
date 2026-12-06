@@ -1,0 +1,34 @@
+export type Account = {
+  id: any;
+  name: string;
+  badges: string[];
+  tax_number: string;
+  formatted_address: string;
+  b2bpartner_id: number;
+  unified_id: string;
+  postal_code: string;
+  town: string;
+  region: string;
+  country: string;
+  pricing_id: string;
+  pricing_json: string;
+  commission_id: string;
+  commission_json: string;
+  subsidiary_name: string;
+  sub_partners_count: number;
+  credit_account: boolean;
+  api_key: boolean;
+  features_json: any;
+  wl_website: boolean;
+  fleet_id: number;
+  account_type: any;
+  account_config_type: string;
+  pricing_info: string;
+  status: any;
+  commission_structure_base: string;
+  commission_structure_tiers: {
+    start: number | string;
+    end: number | string;
+    percent: number | string;
+  }[];
+};

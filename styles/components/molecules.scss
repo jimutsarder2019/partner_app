@@ -1,0 +1,50 @@
+// Input group molecule
+.input-group {
+  margin-bottom: 20px;
+
+  .password-input {
+    position: relative;
+
+    .toggle-password {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-secondary);
+    }
+  }
+}
+
+// Auth form molecule
+.auth-form {
+  width: 100%;
+  max-width: 400px;
+
+  .form-title {
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 32px;
+    color: var(--text-primary);
+  }
+
+  .form-footer {
+    text-align: center;
+    margin-top: 24px;
+  }
+
+  .forgot-password {
+    display: block;
+    text-align: right;
+    margin-bottom: 24px;
+    color: var(--primary-blue);
+    text-decoration: none;
+    font-size: 14px;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

@@ -1,0 +1,116 @@
+pipeline {
+  agent any
+
+  environment {
+    APP_NAME = "partner-app"
+
+    DEV_SERVER = "yohannis@3.15.214.232"
+    DEV_DIR    = "/home/yohannis/partner-app-dev"
+
+    NODE_OPTIONS = "--max-old-space-size=4096"
+  }
+
+  stages {
+
+    stage("Resolve version from Git") {
+      steps {
+        script {
+          def commit = sh(
+            script: "git rev-parse --short HEAD",
+            returnStdout: true
+          ).trim()
+
+          def branch = sh(
+            script: "git rev-parse --abbrev-ref HEAD | tr '/' '-'",
+            returnStdout: true
+          ).trim()
+
+          env.VERSION = "dev-${branch}-${commit}"
+
+          echo "Resolved DEV version: ${env.VERSION}"
+        }
+      }
+    }
+
+    stage("Install dependencies") {
+      steps {
+        sh '''
+          pnpm -v
+          pnpm install --frozen-lockfile
+        '''
+      }
+    }
+
+    stage("Build Next.js (DEV)") {
+      steps {
+        sh '''
+          echo "▶ Building DEV artifact"
+
+          if [ -f .env.local ]; then
+            mv .env.local .env.local.bak
+          fi
+
+          cp .env.development .env.local
+          pnpm build
+
+          if [ -f .env.local.bak ]; then
+            mv .env.local.bak .env.local
+          else
+            rm -f .env.local
+          fi
+        '''
+      }
+    }
+
+    stage("Package artifact") {
+      steps {
+        sh '''
+          set -e
+          echo "Packaging version: ${VERSION}"
+
+          rm -rf dist
+          mkdir -p dist/${APP_NAME}
+
+          cp -r .next public package.json pnpm-lock.yaml node_modules dist/${APP_NAME}
+
+          tar -czf ${APP_NAME}-${VERSION}.tar.gz -C dist ${APP_NAME}
+        '''
+      }
+    }
+
+    stage("Upload & deploy to DEV") {
+      steps {
+        sshagent(credentials: ["new-parnter-ec2-ssh-key"]) {
+          sh '''
+            set -e
+
+            scp ${APP_NAME}-${VERSION}.tar.gz \
+              ${DEV_SERVER}:${DEV_DIR}/releases/
+
+            ssh ${DEV_SERVER} '
+              set -e
+              cd '"${DEV_DIR}"'/releases
+
+              mkdir -p '"${VERSION}"'
+              tar -xzf '"${APP_NAME}"'-'"${VERSION}"'.tar.gz -C '"${VERSION}"'
+
+              ln -sfn '"${DEV_DIR}"'/releases/'"${VERSION}"'/'"${APP_NAME}"' '"${DEV_DIR}"'/current
+
+              pm2 reload '"${DEV_DIR}"'/shared/ecosystem.config.js || \
+              pm2 start  '"${DEV_DIR}"'/shared/ecosystem.config.js
+            '
+          '''
+        }
+      }
+    }
+  }
+
+  post {
+    success {
+      echo "✅ DEV deployed successfully: ${env.VERSION}"
+    }
+    failure {
+      echo "❌ DEV deployment failed"
+    }
+  }
+}

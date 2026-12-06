@@ -1,0 +1,95 @@
+// Auth layout organism
+.auth-layout {
+  min-height: 100vh;
+  display: flex;
+
+  .auth-hero {
+    flex: 1;
+    background-image: url('https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-iD975xBIMk3CKCfUcds7Kjvv1svumB.png');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 60px;
+
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      color: white;
+      max-width: 500px;
+
+      .hero-title {
+        font-size: 48px;
+        font-weight: 700;
+        margin-bottom: 24px;
+        line-height: 1.2;
+
+        .highlight {
+          color: var(--primary-orange);
+        }
+      }
+
+      .hero-description {
+        font-size: 16px;
+        line-height: 1.6;
+        opacity: 0.9;
+      }
+    }
+  }
+
+  .auth-panel {
+    flex: 0 0 500px;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 40px;
+    position: relative;
+
+    .auth-header {
+      position: absolute;
+      top: 30px;
+      right: 40px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .auth-layout {
+    flex-direction: column;
+
+    .auth-hero {
+      min-height: 40vh;
+      padding: 40px 20px;
+
+      .hero-content .hero-title {
+        font-size: 36px;
+      }
+    }
+
+    .auth-panel {
+      flex: 1;
+      padding: 40px 20px;
+
+      .auth-header {
+        position: static;
+        justify-content: center;
+        margin-bottom: 40px;
+      }
+    }
+  }
+}

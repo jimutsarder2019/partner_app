@@ -1,0 +1,107 @@
+pipeline {
+  agent any
+
+  parameters {
+    string(
+      name: "VERSION",
+      defaultValue: "v1.0.0",
+      description: "Release version to deploy to PROD"
+    )
+  }
+
+  environment {
+    APP_NAME    = "partner-app"
+    PROD_SERVER = "yohannis@3.138.36.240"
+    PROD_DIR    = "/home/yohannis/partner-app"
+
+    SHELL = "/bin/bash"
+    NODE_OPTIONS = "--max-old-space-size=4096"
+  }
+
+  stages {
+
+    stage("Install dependencies") {
+      steps {
+        sh """
+          pnpm -v
+          pnpm install --frozen-lockfile
+        """
+      }
+    }
+
+    stage("Build Next.js") {
+      steps {
+        sh """
+          echo "▶ Forcing production environment"
+
+          export NODE_ENV=production
+
+          # Backup .env.local if it exists
+          if [ -f .env.local ]; then
+            mv .env.local .env.local.bak
+          fi
+
+          # Ensure production env is used
+          cp .env.production .env.local
+
+          pnpm build
+
+          # Restore original .env.local (optional but clean)
+          if [ -f .env.local.bak ]; then
+            mv .env.local.bak .env.local
+          else
+            rm -f .env.local
+          fi
+        """
+      }
+    }
+
+
+    stage("Package artifact") {
+      steps {
+        sh """
+          rm -rf dist
+          mkdir -p dist/${APP_NAME}
+
+          cp -r .next public package.json pnpm-lock.yaml node_modules dist/${APP_NAME}
+
+          tar -czf ${APP_NAME}-${VERSION}.tar.gz -C dist ${APP_NAME}
+        """
+      }
+    }
+
+    stage("Upload & deploy to PROD") {
+      steps {
+        sshagent(credentials: ["prod-ec2-key"]) {
+          sh """
+            scp ${APP_NAME}-${VERSION}.tar.gz \
+              ${PROD_SERVER}:${PROD_DIR}/releases/
+
+            ssh ${PROD_SERVER} '
+              set -e
+
+              cd ${PROD_DIR}/releases
+
+              mkdir -p ${VERSION}
+              tar -xzf ${APP_NAME}-${VERSION}.tar.gz -C ${VERSION}
+
+              ln -sfn ${PROD_DIR}/releases/${VERSION}/${APP_NAME} ${PROD_DIR}/current
+
+              pm2 reload ${PROD_DIR}/shared/ecosystem.config.js || \
+              pm2 start ${PROD_DIR}/shared/ecosystem.config.js
+            '
+          """
+        }
+      }
+    }
+  }
+
+  post {
+    success {
+      echo "✅ PROD deployed successfully: ${VERSION}"
+    }
+    failure {
+      echo "❌ PROD deployment failed"
+    }
+  }
+}

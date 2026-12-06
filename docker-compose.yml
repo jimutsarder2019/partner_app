@@ -1,0 +1,22 @@
+services:
+  partner-app:
+    image: ${ECR_REGISTRY}/elifelimo/b2b/partner-app-react:${NEXTJS_IMAGE_TAG}
+    container_name: partner-app
+    restart: unless-stopped
+    ports:
+      - "3001:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOSTNAME: 0.0.0.0
+
+  hoppa-partner-app:
+    image: ${ECR_REGISTRY}/elifelimo/b2b/partner-app-react:${NEXTJS_IMAGE_TAG}
+    container_name: hoppa-partner-app
+    restart: unless-stopped
+    ports:
+      - "3002:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOSTNAME: 0.0.0.0

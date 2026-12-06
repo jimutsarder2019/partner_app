@@ -1,0 +1,68 @@
+export const apis = {
+  dev: {
+    sql_template_run: process.env.NEXT_PUBLIC_SQL_TEMPLATE_RUN_API,
+    maps: process.env.NEXT_PUBLIC_MAPS_API,
+    commission: process.env.NEXT_PUBLIC_COMMISSION_API,
+    creditLineReportApi: process.env.NEXT_PUBLIC_CREDIT_LINE_REPORT_API,
+    commissionReport: process.env.NEXT_PUBLIC_COMMISSION_REPORT_API,
+    generateCommissionCSVReports:
+      process.env.NEXT_PUBLIC_COMMISSION_FLEET_REPORT_API,
+    commissionAgencyReport:
+      process.env.NEXT_PUBLIC_COMMISSION_AGENCY_REPORT_API,
+    createNote: process.env.NEXT_PUBLIC_CREATE_NOTE_API,
+    accessTokens: process.env.NEXT_PUBLIC_ACCESS_TOKENS_API,
+    rideViewUrlChinese: process.env.NEXT_PUBLIC_RIDE_VIEW_URL_CHINESE,
+    rideViewUrl: process.env.NEXT_PUBLIC_RIDE_VIEW_URL,
+    comms_2: process.env.NEXT_PUBLIC_COMMS_API,
+    invoiceApi: process.env.NEXT_PUBLIC_INVOICE_API,
+    modifyAffiliateRide: process.env.NEXT_PUBLIC_MODIFY_AFFILIATE_RIDE_API,
+    modifyAgencyRide: process.env.NEXT_PUBLIC_MODIFY_AGENCY_RIDE_API,
+    modifyCorporateRide: process.env.NEXT_PUBLIC_MODIFY_CORPORATE_RIDE_API,
+    modifyPartnerRide: process.env.NEXT_PUBLIC_MODIFY_PARTNER_RIDE_API,
+    note_ride: process.env.NEXT_PUBLIC_NOTE_RIDE_API,
+    note_dispatch: process.env.NEXT_PUBLIC_NOTE_DISPATCH_API,
+    curExchRates: process.env.NEXT_PUBLIC_CURRENCY_EXCHANGE_RATES_API,
+    agencyUpdatePwd: process.env.NEXT_PUBLIC_AGENCY_CHANGE_PASS,
+    affiliateUpdatePwd: process.env.NEXT_PUBLIC_AFFILIATE_CHANGE_PASS,
+    corporateUpdatePwdCheck:
+      process.env.NEXT_PUBLIC_CORPORATE_CHANGE_PASS_EXIST_ACCOUNT,
+    partnerUpdatePwdCheck:
+      process.env.NEXT_PUBLIC_PARTNER_CHANGE_PASS_EXIST_ACCOUNT,
+    payByCredit: process.env.NEXT_PUBLIC_PAY_BY_CREDIT_API,
+    cancelPartnerRide: process.env.NEXT_PUBLIC_CANCEL_PARTNER_RIDE_API,
+    forgotPasswordApi: process.env.NEXT_PUBLIC_FORGOT_PASSWORD_API,
+  },
+  prod: {
+    sql_template_run: process.env.NEXT_PUBLIC_PROD_SQL_TEMPLATE_RUN_API,
+    maps: process.env.NEXT_PUBLIC_PROD_MAPS_API,
+    commission: process.env.NEXT_PUBLIC_PROD_COMMISSION_API,
+    creditLineReportApi: process.env.NEXT_PUBLIC_PROD_CREDIT_LINE_REPORT_API,
+    commissionReport: process.env.NEXT_PUBLIC_PROD_COMMISSION_REPORT_API,
+    generateCommissionCSVReports:
+      process.env.NEXT_PUBLIC_PROD_COMMISSION_FLEET_REPORT_API,
+    commissionAgencyReport:
+      process.env.NEXT_PUBLIC_PROD_COMMISSION_AGENCY_REPORT_API,
+    createNote: process.env.NEXT_PUBLIC_PROD_CREATE_NOTE_API,
+    accessTokens: process.env.NEXT_PUBLIC_PROD_ACCESS_TOKENS_API,
+    rideViewUrlChinese: process.env.NEXT_PUBLIC_PROD_RIDE_VIEW_URL_CHINESE,
+    rideViewUrl: process.env.NEXT_PUBLIC_PROD_RIDE_VIEW_URL,
+    comms_2: process.env.NEXT_PUBLIC_PROD_COMMS_API,
+    invoiceApi: process.env.NEXT_PUBLIC_PROD_INVOICE_API,
+    modifyAffiliateRide: process.env.NEXT_PUBLIC_MODIFY_AFFILIATE_RIDE_API,
+    modifyAgencyRide: process.env.NEXT_PUBLIC_MODIFY_AGENCY_RIDE_API,
+    modifyCorporateRide: process.env.NEXT_PUBLIC_MODIFY_CORPORATE_RIDE_API,
+    modifyPartnerRide: process.env.NEXT_PUBLIC_MODIFY_PARTNER_RIDE_API,
+    note_ride: process.env.NEXT_PUBLIC_PROD_NOTE_RIDE_API,
+    note_dispatch: process.env.NEXT_PUBLIC_PROD_NOTE_DISPATCH_API,
+    curExchRates: process.env.NEXT_PUBLIC_PROD_CURRENCY_EXCHANGE_RATES_API,
+    agencyUpdatePwd: process.env.NEXT_PUBLIC_AGENCY_CHANGE_PASS,
+    affiliateUpdatePwd: process.env.NEXT_PUBLIC_AFFILIATE_CHANGE_PASS,
+    corporateUpdatePwdCheck:
+      process.env.NEXT_PUBLIC_CORPORATE_CHANGE_PASS_EXIST_ACCOUNT,
+    partnerUpdatePwdCheck:
+      process.env.NEXT_PUBLIC_PARTNER_CHANGE_PASS_EXIST_ACCOUNT,
+    payByCredit: process.env.NEXT_PUBLIC_PAY_BY_CREDIT_API,
+    cancelPartnerRide: process.env.NEXT_PUBLIC_CANCEL_PARTNER_RIDE_API,
+    forgotPasswordApi: process.env.NEXT_PUBLIC_FORGOT_PASSWORD_API,
+  },
+};

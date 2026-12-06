@@ -1,0 +1,11 @@
+{
+	"files.autoSave": "afterDelay",
+	"editor.defaultFormatter": "esbenp.prettier-vscode",
+	"editor.formatOnSave": true,
+	"editor.tabSize": 2,
+	"editor.renderFinalNewline": "off",
+	"files.trimFinalNewlines": false,
+	"files.insertFinalNewline": false,
+	"prettier.singleQuote": false,
+	"prettier.semi": true
+}

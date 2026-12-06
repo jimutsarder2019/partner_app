@@ -1,0 +1,109 @@
+{
+	"dashboard": {
+		"text": "dashboard.text"
+	},
+
+	"accounts": {
+		"text": "accounts.text",
+		"steps": {
+			"1": {"text": "accounts.steps.1.text"},
+			"2": {"text": "accounts.steps.2.text"},
+			"3": {"text": "accounts.steps.3.text"}
+		}
+	},
+
+	"account_details": {
+		"tabs": {
+			"notifications": {
+        "title": "account_details.tabs.notifications.title",
+				"steps": {
+					"1": {"text": "account_details.tabs.notifications.steps.1.text"},
+					"2": {"text": "account_details.tabs.notifications.steps.2.text"}
+				}
+			},
+			"currency": {
+        "title": "account_details.tabs.currency.title",
+				"text": "account_details.tabs.currency.text"
+			},
+			"sub_account": {
+        "title": "account_details.tabs.sub_account.title",
+				"text": "account_details.tabs.sub_account.text"
+			}
+		}
+	},
+
+	"credit_line_log": {
+		"text": "credit_line_log.text"
+	},
+
+	"commission": {
+		"text": "commission.text"
+	},
+
+	"rides": {
+		"text": "rides.text",
+		"steps": {
+			"1": {"text": "rides.steps.1.text"},
+			"2": {"text": "rides.steps.2.text"},
+			"3": {"text": "rides.steps.3.text"},
+			"4": {"text": "rides.steps.4.text"}
+		}
+	},
+
+	"users": {
+		"text": "users.text",
+		"tabs": {
+			"add_user": {
+        "title": "users.tabs.add_user.title",
+				"text": "users.tabs.add_user.text",
+				"steps": {
+					"1": {
+						"text": "users.tabs.add_user.steps.1.text"
+					},
+					"2": {
+						"text": "users.tabs.add_user.steps.2.text",
+						"steps": {
+							"a": {
+								"text": "users.tabs.add_user.steps.2.steps.a.text"
+							},
+							"b": { "text": "users.tabs.add_user.steps.2.steps.b.text" },
+							"c": {
+								"text": "users.tabs.add_user.steps.2.steps.c.text",
+								"steps": {
+									"i": {
+										"text": "users.tabs.add_user.steps.2.steps.c.steps.i.text"
+									},
+									"ii": {
+										"text": "users.tabs.add_user.steps.2.steps.c.steps.ii.text"
+									},
+									"iii": {
+										"text": "users.tabs.add_user.steps.2.steps.c.steps.iii.text"
+									},
+									"iv": {
+										"text": "users.tabs.add_user.steps.2.steps.c.steps.iv.text"
+									},
+									"v": {
+										"text": "users.tabs.add_user.steps.2.steps.c.steps.v.text"
+									}
+								}
+							}
+						}
+					}
+				}
+			},
+			"edit_user": {
+        "title": "users.tabs.edit_user.title",
+        "text": "users.tabs.edit_user.text"
+			},
+			"batch_update": {
+        "title": "users.tabs.batch_update.title",
+        "text": "users.tabs.batch_update.text",
+        "steps": {
+          "1": { "text": "users.tabs.batch_update.steps.1.text" },
+          "2": { "text": "users.tabs.batch_update.steps.2.text" },
+          "3": { "text": "users.tabs.batch_update.steps.3.text" }
+        }
+      }
+		}
+	}
+}

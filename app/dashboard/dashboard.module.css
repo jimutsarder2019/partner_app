@@ -1,0 +1,63 @@
+.whiteBtn {
+  color: var(--mantine-color-black);
+  background-color: var(--mantine-color-white);
+}
+.orangeBorderBtn {
+  color: var(--mantine-color-orange-4);
+  background-color: var(--mantine-color-white);
+  border: 1px solid var(--mantine-color-orange-4);
+}
+.cardTitle {
+  color: var(--mantine-color-orange-4);
+  font-size: 1rem;
+  font-weight: 600;
+}
+.cardTitleMobile {
+  color: var(--mantine-color-orange-4);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.calendarParent {
+  background: rgb(221, 221, 221);
+  width: 40px;
+  height: 40px;
+  position: relative;
+  left: -16px;
+  border-bottom-left-radius: 0.624rem;
+  border-top-left-radius: 0.624rem;
+}
+.payBadge {
+  background: var(--mantine-color-orange-4);
+  width: 60px;
+  border-top-right-radius: 8px !important;
+  border-bottom-left-radius: 8px !important;
+  text-align: center;
+  top: -13px;
+  position: relative;
+  right: -13px;
+  color: #ffffff;
+}
+.payBadgeMobile {
+  top: 0;
+  position: absolute;
+  right: 0;
+  width: 44px;
+}
+.badgeTitleHeight {
+  height: 24px;
+}
+.amountChartIcon {
+  background: var(--mantine-color-orange-4);
+  width: 18px;
+  height: 18px;
+  margin-right: 5px;
+  margin-top: 2px;
+}
+.ridesChartIcon {
+  height: 18px;
+  margin-right: 5px;
+  margin-top: 2px;
+}
+.accountsCard {
+  font-size: 0.6rem;
+}
